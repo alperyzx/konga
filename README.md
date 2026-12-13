@@ -191,6 +191,10 @@ The application also supports some of the most popular databases out of the box:
 3. PostgreSQL
 
 In order to use them, set the appropriate env vars in your `.env` file.
+
+MongoDB deployments use ObjectId-backed string IDs and the patched MongoDB 7 driver. Before
+upgrading an existing MongoDB-backed installation, validate the new release against a cloned
+database and retain a database backup for rollback.
  
 
 ## Running Konga
@@ -387,8 +391,9 @@ can change data or schema unexpectedly across the Sails 0.12 to Sails 1 adapter 
 - **MySQL or PostgreSQL:** Back up the database, restore it to a disposable clone, run
   `./run.sh --prepare <adapter> <clone-uri>`, and verify users, login, connections, settings, and
   snapshots. Only repeat the operation against production after that validation succeeds.
-- **MongoDB:** It does not require relational schema preparation, but the major Sails/adapter upgrade
-  should still be tested against a cloned database before production use.
+- **MongoDB:** It does not require relational schema preparation. The current adapter uses the
+  MongoDB 7 driver and maps Waterline string IDs to MongoDB `_id` values. Test the upgrade against
+  a cloned database before production use, especially when moving from a pre-0.26 release.
 
 For a Docker-based MySQL or PostgreSQL preparation run:
 

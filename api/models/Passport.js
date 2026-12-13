@@ -141,7 +141,7 @@ var defaultModel = {
 
 var mongoModel = function() {
   var obj = _.cloneDeep(defaultModel)
-  delete obj.attributes.id
+  obj.attributes.id = {type: 'string', columnName: '_id'}
   return obj;
 }
 

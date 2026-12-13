@@ -8,6 +8,8 @@ All notable changes to this project will be documented in this file.
 * Added `KONGA_CA_FILE` support for secure npm/Node installation behind private certificate authorities and TLS inspection proxies.
 * Updated vendored jQuery, AngularJS, Bootstrap, UI-Router, and Moment distributions to their final security-maintained compatible releases.
 * Removed the duplicate Bootswatch copy of Bootstrap JavaScript and hardened AngularSails cookie-key escaping.
+* Updated LDAP, Socket.IO, WebSocket, MongoDB, Terser, redirect, process-spawn, glob, minimatch, and query-string dependency paths to patched releases, restoring a zero-vulnerability npm audit.
+* Restored MongoDB datastore startup on current Waterline by mapping model string IDs to MongoDB's `_id`, verified with MongoDB 8 and MongoDB driver 7.10 CRUD operations.
 
 ## [0.26.10]
 * Migrated the runtime to Sails 1 and Node.js 20.19+, including Passport 0.7 and Waterline compatibility fixes.

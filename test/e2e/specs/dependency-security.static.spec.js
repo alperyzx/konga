@@ -46,6 +46,30 @@ test.describe('security dependency upgrades', () => {
     expect(dependencies['sails-sqlserver']).toBeUndefined();
     expect(dependencies.uuid).toBe('^11.1.1');
     expect(dependencies.jsonwebtoken).toBe('^9.0.2');
+    expect(dependencies['passport-ldapauth']).toBe('^3.0.1');
+    expect(dependencies.terser).toBe('5.51.4');
+
+    const overrides = require(path.join(ROOT, 'package.json')).overrides;
+    expect(overrides.mongodb).toBe('7.10.0');
+    expect(overrides['cross-spawn']).toBe('7.1.1');
+    expect(overrides['engine.io']).toBe('6.6.13');
+    expect(overrides.ws).toBe('8.23.2');
+    expect(overrides['follow-redirects']).toBe('1.16.3');
+    expect(overrides.qs).toBe('6.17.2');
+  });
+
+  test('Mongo models keep a Waterline primary key mapped to MongoDB _id', () => {
+    const models = [
+      'ApiHealthCheck', 'EmailTransport', 'KongNode', 'KongServices',
+      'NetdataConnection', 'Passport', 'Settings', 'Snapshot',
+      'SnapshotSchedule', 'UpstreamAlert', 'User'
+    ];
+
+    for (const model of models) {
+      const source = read(`api/models/${model}.js`);
+      expect(source).not.toMatch(/delete\s+\w+\.attributes\.id/);
+      expect(source).toContain("{type: 'string', columnName: '_id'}");
+    }
   });
 
   test('vendors patched legacy browser distributions without duplicate Bootstrap code', () => {
