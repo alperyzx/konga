@@ -26,7 +26,7 @@ suite and all static parity checks in the same Node/Alpine environment used to
 build the runtime image:
 
 ```bash
-docker build --target test -t konga:0.26.10-test .
+docker build --target test -t konga:0.26.12-test .
 ```
 
 Browser and live-schema projects still run outside that image because they test

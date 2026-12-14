@@ -267,8 +267,8 @@ Build the local runtime image, or build the test target to run the backend and s
 parity suites inside Docker:
 
 ```bash
-docker build -t konga:0.26.10 .
-docker build --target test -t konga:0.26.10-test .
+docker build -t konga:0.26.12 .
+docker build --target test -t konga:0.26.12-test .
 ```
 
 The runtime image runs as the non-root `konga` user. Persist `/app/kongadata` when using
@@ -283,7 +283,7 @@ docker run -p 1337:1337 \
   -e TOKEN_SECRET={{somerandomstring}} \
   -e KONGA_ALLOWED_ORIGINS=http://localhost:1337 \
   -v konga-data:/app/kongadata \
-  konga:0.26.10
+  konga:0.26.12
 ```
 
 Omit `--network` when it is not needed. From a Docker Desktop container, use
@@ -385,7 +385,7 @@ development migration mode uses automatic `alter` operations; it is not a versio
 can change data or schema unexpectedly across the Sails 0.12 to Sails 1 adapter upgrade.
 
 - **Bundled local datastore:** Konga 0.14 used `sails-disk` 0.10 and a single
-  `kongadata/konga.db` file. Konga 0.26.10 uses `sails-disk` 2 and separate per-model files. Copying
+  `kongadata/konga.db` file. Konga 0.26.12 uses `sails-disk` 2 and separate per-model files. Copying
   the old file into the new installation is not a supported migration. Use a fresh Konga datastore
   and recreate Konga users, connections, and settings.
 - **MySQL or PostgreSQL:** Back up the database, restore it to a disposable clone, run
